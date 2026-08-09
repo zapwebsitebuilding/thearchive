@@ -6,7 +6,11 @@ module.exports = async function handler(req, res) {
 
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
-    res.status(500).json({ error: 'ANTHROPIC_API_KEY is not set in this project\'s environment variables.' });
+    const relatedKeys = Object.keys(process.env).filter(k => k.toUpperCase().includes('ANTHROPIC'));
+    res.status(500).json({
+      error: 'ANTHROPIC_API_KEY is not set in this project\'s environment variables.',
+      debug_related_env_keys_found: relatedKeys
+    });
     return;
   }
 
